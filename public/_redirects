@@ -3,3 +3,16 @@
 # Voorbeelden:
 # /diensten/schilderwerken-binnen/ /schilderwerken/ 301
 # /contact-2/ /#contact 301
+
+# Overzet van de vorige WordPress-site (Themify)
+/home/ / 301
+/tarieven/ /reserveren/ 301
+/tarieven /reserveren/ 301
+/zaal /zaal/ 301
+/reserveren /reserveren/ 301
+/wp-content/uploads/2025/04/Tarievenlijst-2025.pdf /downloads/Tarievenlijst-2025.pdf 301
+/wp-content/uploads/2023/02/Tarievenlijst-1-apr-2023.pdf /downloads/Tarievenlijst-2025.pdf 301
+/wp-content/uploads/2023/02/REGLEMENT-PAROCHIEZAAL-DEN-UIL-versie-05092018-1.pdf /downloads/Reglement-parochiezaal.pdf 301
+/wp-content/uploads/2018/10/Reglement.pdf /downloads/Reglement-parochiezaal.pdf 301
+/feed/ / 301
+/comments/feed/ / 301

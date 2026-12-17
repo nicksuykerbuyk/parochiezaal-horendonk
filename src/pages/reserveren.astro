@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site.config';
+
+const { contact, downloads } = site;
+const vandaag = new Date().toISOString().slice(0, 10);
+---
+
+<BaseLayout title="Reserveren" description="Vraag hier je reservatie van Parochiezaal Horendonk aan: kleine of grote zaal met keuken.">
+  <section class="section">
+    <div class="container reserveren">
+      <div class="stack">
+        <h1>Reserveren</h1>
+        <ContactForm
+          subject="Reservatieaanvraag via de website"
+          nameLabel="Naam verantwoordelijke of vereniging"
+          phoneRequired
+          messageLabel="Vragen of opmerkingen?"
+          messageRequired={false}
+          buttonLabel="Reservatie aanvragen"
+          successMessage="Bedankt voor je aanvraag. We nemen snel contact met je op."
+        >
+          <Fragment slot="extra">
+            <div class="contact-form__row">
+              <label>
+                <span>Straat + huisnummer *</span>
+                <input type="text" name="veld:Straat + huisnummer" required autocomplete="street-address" maxlength="200" />
+              </label>
+              <label>
+                <span>Postcode + gemeente *</span>
+                <input type="text" name="veld:Postcode + gemeente" required maxlength="120" />
+              </label>
+            </div>
+            <fieldset class="keuze">
+              <legend>Maak je keuze *</legend>
+              <label><input type="radio" name="veld:Zaal" value="Kleine zaal + keuken" required /> Kleine zaal + keuken</label>
+              <label><input type="radio" name="veld:Zaal" value="Grote zaal + keuken" required /> Grote zaal + keuken</label>
+            </fieldset>
+            <div class="contact-form__row">
+              <label>
+                <span>Omschrijving van de activiteit *</span>
+                <input type="text" name="veld:Omschrijving van de activiteit" required maxlength="300" />
+              </label>
+              <label>
+                <span>Datum *</span>
+                <input type="date" name="veld:Datum" required min={vandaag} />
+              </label>
+            </div>
+          </Fragment>
+        </ContactForm>
+      </div>
+
+      <aside class="reserveren__info prose">
+        <p>Bekijk voor je reserveert even de volgende links:</p>
+        <ul>
+          {downloads.map((d) => (
+            <li><a href={d.href} target="_blank" rel="noopener">{d.label}</a></li>
+          ))}
+        </ul>
+        <p>
+          Omwille van administratieve vereenvoudiging is enkel nog betaling via bank mogelijk op de bankrekening van de
+          parochiezaal: <strong>{contact.bank}</strong>. Mededeling: factuurnummer en datum activiteit.
+        </p>
+        <p>Bij een telefonische boeking vragen we om een e-mailadres, zodat we de factuur via e-mail kunnen versturen.</p>
+        <p><strong>Uw reservering is pas definitief na bevestiging van ons!</strong></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .reserveren { display: grid; gap: var(--space-xl); grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); align-items: start; }
+  @media (max-width: 860px) { .reserveren { grid-template-columns: 1fr; } }
+  .reserveren__info { background: var(--color-bg-alt); padding: var(--space-l); border-radius: var(--radius-l); }
+  .keuze { border: 0; padding: 0; display: grid; gap: var(--space-xs); }
+  .keuze legend { font-weight: 500; margin-bottom: var(--space-xs); }
+  .keuze label { display: flex !important; align-items: center; gap: var(--space-xs); font-weight: 400 !important; }
+  .keuze input { width: 1.1em; height: 1.1em; accent-color: var(--color-accent); }
+</style>

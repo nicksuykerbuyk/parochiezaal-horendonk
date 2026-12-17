@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { galerij } from '../lib/fotos';
+import { site } from '../site.config';
+
+const { contact } = site;
+---
+
+<BaseLayout title="De zaal" description="Praktische info over het reserveren, betalen, de sleutel en de dranken van Parochiezaal Horendonk, met foto's van de zaal.">
+  <section class="section">
+    <div class="container zaal">
+      <div class="prose">
+        <h1>De zaal</h1>
+        <ul>
+          <li>De parochiezaal van Horendonk kan gereserveerd worden door zowel verenigingen als privépersonen.</li>
+          <li>De reservatie gebeurt via het <a href="/reserveren/">webformulier</a> dat je op deze website kan terugvinden.</li>
+          <li>De zaalverantwoordelijke, Berend Pyl, behandelt de reservatieaanvraag en laat via mail weten of de aanvraag in orde is.</li>
+          <li>
+            Omwille van administratieve vereenvoudiging is enkel nog betaling via bank mogelijk op de bankrekening van de
+            parochiezaal: <strong>{contact.bank}</strong>. Mededeling: factuurnummer en datum activiteit.
+          </li>
+          <li>Bij een telefonische boeking vragen we om een e-mailadres, zodat we de factuur via e-mail kunnen versturen.</li>
+          <li>De sleutel wordt na onderling overleg met Berend Pyl afgehaald bij hem thuis, Over d’Aa 220, 2910 Essen of in Buurtcafé De Gaffel.</li>
+          <li>
+            Dranken worden besteld via Berend Pyl. Deze worden aan brouwersprijs verkocht. Als u de prijslijst wilt zien of
+            u heeft speciale wensen kan u contact opnemen met <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+          </li>
+        </ul>
+      </div>
+
+      <aside class="zaal__contact stack" style="--stack-space: var(--space-xs)">
+        <h2>Contactgegevens van de zaal</h2>
+        <p><strong>Adres:</strong> {contact.address.street}</p>
+        <p><strong>Telefoon:</strong> <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></p>
+        <p><strong>E-mailadres:</strong> <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <p><a class="btn btn--primary" href="/reserveren/">Reservatie aanvragen</a></p>
+      </aside>
+    </div>
+  </section>
+
+  {galerij.length > 0 && (
+    <section class="section section--alt">
+      <div class="container stack">
+        <h2>Foto's</h2>
+        <Gallery images={galerij} />
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .zaal { display: grid; gap: var(--space-xl); grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); align-items: start; }
+  @media (max-width: 860px) { .zaal { grid-template-columns: 1fr; } }
+  .zaal__contact { background: var(--color-bg-alt); padding: var(--space-l); border-radius: var(--radius-l); }
+  .zaal__contact h2 { font-size: var(--text-l); }
+  .zaal__contact .btn { margin-top: var(--space-s); }
+</style>

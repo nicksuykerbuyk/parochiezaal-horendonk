@@ -9,15 +9,20 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #2a67a3;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #2a67a3;
   --color-accent-contrast: #ffffff;
   --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
+  --color-text-muted: #55606e;
+  /* Donkerblauw van de oude site (achtergrond rond de inhoud) */
+  --color-dark: #142e56;
+  --color-dark-contrast: #ffffff;
+  /* Lichtblauw van de oude site, alleen voor accenten op donkere vlakken */
+  --color-highlight: #3399fe;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #eef3f9;
+  --color-border: #d5dfeb;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 

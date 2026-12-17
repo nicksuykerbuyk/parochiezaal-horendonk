@@ -9,12 +9,29 @@ interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  phoneRequired?: boolean;
+  nameLabel?: string;
+  messageLabel?: string;
+  messageRequired?: boolean;
+  buttonLabel?: string;
+  successMessage?: string;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const {
+  subject = 'Nieuwe aanvraag via de website',
+  showPhone = true,
+  phoneRequired = false,
+  nameLabel = 'Naam',
+  messageLabel = 'Bericht',
+  messageRequired = true,
+  buttonLabel = 'Verstuur',
+  successMessage = 'Bedankt! We nemen zo snel mogelijk contact met je op.',
+} = Astro.props;
+// Extra velden (slot "extra"): name="veld:Label". Verplichte extra velden krijgen required.
+
 ---
 
-<form class="contact-form" method="post" action="/api/contact" novalidate>
+<form class="contact-form" method="post" action="/api/contact" novalidate data-success={successMessage}>
   <input type="hidden" name="subject" value={subject} />
   <input type="hidden" name="page" value={Astro.url.pathname} />
 
@@ -25,7 +42,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
 
   <div class="contact-form__row">
     <label>
-      <span>Naam *</span>
+      <span>{nameLabel} *</span>
       <input type="text" name="name" required autocomplete="name" maxlength="120" />
     </label>
     <label>
@@ -36,15 +53,19 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
 
   {showPhone && (
     <label>
-      <span>Telefoonnummer</span>
-      <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
+      <span>Telefoonnummer{phoneRequired && ' *'}</span>
+      <input type="tel" name="phone" autocomplete="tel" maxlength="40" required={phoneRequired} />
     </label>
   )}
+  {phoneRequired && <input type="hidden" name="phone_verplicht" value="ja" />}
+
+  <slot name="extra" />
 
   <label>
-    <span>Bericht *</span>
-    <textarea name="message" rows="6" required maxlength="5000"></textarea>
+    <span>{messageLabel}{messageRequired && ' *'}</span>
+    <textarea name="message" rows="6" required={messageRequired} maxlength="5000"></textarea>
   </label>
+  {!messageRequired && <input type="hidden" name="message_optioneel" value="ja" />}
 
   <label class="contact-form__check">
     <input type="checkbox" name="privacy" value="ja" required />
@@ -53,7 +74,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
 
   <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language="nl"></div>
 
-  <button type="submit" class="btn btn--primary">Verstuur</button>
+  <button type="submit" class="btn btn--primary">{buttonLabel}</button>
   <p class="contact-form__status" role="status" aria-live="polite"></p>
 </form>
 
@@ -91,7 +112,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           page_path: location.pathname,
         });
         form.reset();
-        status.textContent = 'Bedankt! We nemen zo snel mogelijk contact met je op.';
+        status.textContent = form.dataset.success || 'Bedankt! We nemen zo snel mogelijk contact met je op.';
         status.classList.add('is-success');
       } catch (err) {
         status.textContent = (err as Error).message + ' Probeer het opnieuw of mail ons rechtstreeks.';
@@ -107,9 +128,9 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
 
 <style>
   .contact-form { display: grid; gap: var(--space-m); }
-  .contact-form__row { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .contact-form label { display: grid; gap: var(--space-xs); font-weight: 500; }
-  .contact-form input:not([type='checkbox']), .contact-form textarea {
+  .contact-form :global(.contact-form__row) { align-items: end; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .contact-form :global(label) { display: grid; gap: var(--space-xs); font-weight: 500; }
+  .contact-form :global(input:not([type='checkbox'], [type='radio'])), .contact-form textarea {
     width: 100%;
     padding: 0.75em 1em;
     border: 1px solid var(--color-border);
@@ -117,7 +138,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
     background: var(--color-bg);
     font-weight: 400;
   }
-  .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: transparent; }
+  .contact-form :global(input:focus), .contact-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: transparent; }
   .contact-form__check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400 !important; font-size: var(--text-s); }
   .contact-form__check input { margin-top: 0.3em; width: 1.1em; height: 1.1em; accent-color: var(--color-accent); }
   .contact-form button { justify-self: start; }

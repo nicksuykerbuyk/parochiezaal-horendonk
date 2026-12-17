@@ -57,9 +57,20 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const subject = get('subject').slice(0, 150).replace(/[\r\n]/g, ' ') || 'Nieuwe aanvraag via de website';
   const page = get('page').slice(0, 200);
 
-  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return fail('Vul je naam, een geldig e-mailadres en je bericht in.');
+  // Extra velden (bv. reservatieformulier): name="veld:Label"
+  const extras: [string, string][] = [];
+  for (const [key, value] of form.entries()) {
+    if (!key.startsWith('veld:') || typeof value !== 'string') continue;
+    const label = key.slice(5, 80).replace(/[\r\n]/g, ' ');
+    if (extras.length < 15) extras.push([label, value.trim().slice(0, 500)]);
   }
+  const messageOptional = get('message_optioneel') === 'ja';
+  const missingExtra = extras.some(([, v]) => !v);
+
+  if (!name || (!message && !messageOptional) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return fail(messageOptional ? 'Vul alle verplichte velden in.' : 'Vul je naam, een geldig e-mailadres en je bericht in.');
+  }
+  if (missingExtra || (get('phone_verplicht') === 'ja' && !phone)) return fail('Vul alle verplichte velden in.');
   if (get('privacy') !== 'ja') return fail('Gelieve akkoord te gaan met de privacyverklaring.');
 
   // Turnstile
@@ -80,6 +91,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     ['Naam', name],
     ['E-mail', email],
     ...(phone ? ([['Telefoon', phone]] as [string, string][]) : []),
+    ...extras,
     ['Pagina', page],
   ];
   const html = `
@@ -88,8 +100,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       ${rows.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${escape(v)}</td></tr>`).join('')}
     </table>
     <p><strong>Bericht</strong></p>
-    <p>${escape(message).replace(/\n/g, '<br>')}</p>`;
-  const text = `${subject}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nBericht:\n${message}`;
+    <p>${message ? escape(message).replace(/\n/g, '<br>') : '(geen)'}</p>`;
+  const text = `${subject}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nBericht:\n${message || '(geen)'}`;
 
   try {
     await sendMail(
