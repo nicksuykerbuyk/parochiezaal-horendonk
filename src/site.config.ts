@@ -88,6 +88,8 @@ export const site = {
    */
   analytics: {
     ga4Id: '',
+    /** Meta-pixel-id. Ook de CSP in public/_headers aanvullen (zie CookieBanner.astro). */
+    metaPixelId: '',
   },
 
   /**
@@ -99,6 +101,8 @@ export const site = {
     updated: '2026-12-18',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
+    /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
+    embeds: [] as ('youtube' | 'maps')[],
     /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */
     extraProcessors: [] as { name: string; purpose: string; url: string }[],
   },
