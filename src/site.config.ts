@@ -96,7 +96,7 @@ export const site = {
    */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-17',
+    updated: '2026-12-18',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
     /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */
